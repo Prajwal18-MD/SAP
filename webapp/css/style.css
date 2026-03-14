@@ -1,0 +1,52 @@
+/* ==========================================
+   SAP Wizard – Custom Styles
+   ========================================== */
+
+/* Hide the SAP Wizard's built-in "Next" and "Review" buttons
+   (we use our own footer navigation instead) */
+.sapMWizard .sapMWizardNextButton {
+  display: none !important;
+}
+
+/* ---- Progress Navigation (native SAP Wizard progress nav) ---- */
+/* Keep the native wizard step progress bar visible and style it nicely */
+.sapMWizardProgressNav {
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 8px 0;
+}
+
+/* Highlight the active step indicator */
+.sapMWizardProgressNavStep.sapMWizardProgressNavStepCurrent .sapMWizardProgressNavStepIcon {
+  background-color: #0854a0 !important;
+  color: #fff !important;
+  border-color: #0854a0 !important;
+}
+
+/* Completed step indicator */
+.sapMWizardProgressNavStep.sapMWizardProgressNavStepProcessed .sapMWizardProgressNavStepIcon {
+  background-color: #107e3e !important;
+  color: #fff !important;
+  border-color: #107e3e !important;
+}
+
+/* Step connector line */
+.sapMWizardProgressNavConnector {
+  background-color: #d9d9d9;
+}
+
+/* Completed connector */
+.sapMWizardProgressNavConnectorProcessed {
+  background-color: #107e3e !important;
+}
+
+/* ---- Form label spacing ---- */
+.sapMLabel {
+  margin-top: 12px;
+}
+
+/* ---- Footer navigation bar ---- */
+.sapMPageFooter .sapMBar {
+  background-color: #f7f7f7;
+  border-top: 1px solid #d9d9d9;
+}

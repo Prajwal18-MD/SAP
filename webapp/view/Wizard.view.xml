@@ -1,0 +1,222 @@
+<mvc:View
+  controllerName="com.capgemini.wizard.controller.Wizard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout">
+
+  <Page id="wizardContentPage" title="Employee Onboarding" showFooter="true" showHeader="true">
+
+    <content>
+      <Wizard id="CreateEmployeeWizard"
+              showNextButton="false"
+              complete=".wizardCompletedHandler"
+              stepActivate=".onStepActivate">
+
+        <!-- STEP 1: Personal Info -->
+        <WizardStep id="StepPersonal" title="Personal Info" icon="sap-icon://person-placeholder">
+          <VBox id="_IDGenVBox1" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <Label id="lblEmpId" text="Employee ID" required="true"/>
+            <Input id="inpEmpId"
+                   value="{/employee/EmpId}"
+                   placeholder="e.g. EMP-001"
+                   valueState="{/states/EmpId}"
+                   valueStateText="{/stateTexts/EmpId}"
+                   liveChange=".validatePersonal"/>
+
+            <Label id="lblFirstName" text="First Name" required="true"/>
+            <Input id="inpFirstName"
+                   value="{/employee/FirstName}"
+                   placeholder="Enter first name (min. 2 characters)"
+                   valueState="{/states/FirstName}"
+                   valueStateText="{/stateTexts/FirstName}"
+                   liveChange=".validatePersonal"/>
+
+            <Label id="lblLastName" text="Last Name" required="true"/>
+            <Input id="inpLastName"
+                   value="{/employee/LastName}"
+                   placeholder="Enter last name (min. 2 characters)"
+                   valueState="{/states/LastName}"
+                   valueStateText="{/stateTexts/LastName}"
+                   liveChange=".validatePersonal"/>
+
+            <Label id="lblDob" text="Date of Birth" required="true"/>
+            <DatePicker id="inpDob"
+                        value="{/employee/Dob}"
+                        valueState="{/states/Dob}"
+                        valueStateText="{/stateTexts/Dob}"
+                        placeholder="Select your date of birth"
+                        change=".validatePersonal"
+                        displayFormat="long"
+                        valueFormat="yyyy-MM-dd"/>
+
+            <Label id="lblGender" text="Gender" required="true"/>
+            <Select id="selGender" selectedKey="{/employee/Gender}" change=".onGenderChange">
+              <items>
+                <core:Item id="itemMale"   key="M" text="Male"/>
+                <core:Item id="itemFemale" key="F" text="Female"/>
+                <core:Item id="itemOther"  key="O" text="Other"/>
+              </items>
+            </Select>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 2: Contact Info -->
+        <WizardStep id="StepContact" title="Contact Info" icon="sap-icon://addresses">
+          <VBox id="_IDGenVBox2" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <Label id="lblEmail" text="Email Address" required="true"/>
+            <Input id="inpEmail"
+                   type="Email"
+                   value="{/employee/Email}"
+                   placeholder="e.g. john.doe@company.com"
+                   valueState="{/states/Email}"
+                   valueStateText="{/stateTexts/Email}"
+                   liveChange=".validateContact"/>
+
+            <Label id="lblPhone" text="Phone Number" required="true"/>
+            <Input id="inpPhone"
+                   value="{/employee/Phone}"
+                   placeholder="Enter 10-digit phone number"
+                   valueState="{/states/Phone}"
+                   valueStateText="{/stateTexts/Phone}"
+                   liveChange=".validateContact"/>
+
+            <Label id="lblAddress" text="Residential Address" required="true"/>
+            <TextArea id="inpAddress"
+                      value="{/employee/Address}"
+                      placeholder="Enter full address (min. 5 characters)"
+                      valueState="{/states/Address}"
+                      valueStateText="{/stateTexts/Address}"
+                      rows="3"
+                      liveChange=".onAddressLiveChange"/>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 3: Employment Details -->
+        <WizardStep id="StepEmployment" title="Employment Details" icon="sap-icon://business-card">
+          <VBox id="_IDGenVBox3" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <Label id="lblDept" text="Department" required="true"/>
+            <Select id="selDept" selectedKey="{/employee/Department}" change=".onDepartmentChange">
+              <items>
+                <core:Item id="itemEng"  key="ENG" text="Engineering"/>
+                <core:Item id="itemHR"   key="HR"  text="Human Resources"/>
+                <core:Item id="itemFin"  key="FIN" text="Finance"/>
+                <core:Item id="itemSal"  key="SAL" text="Sales"/>
+              </items>
+            </Select>
+
+            <Label id="lblJobTitle" text="Job Title" required="true"/>
+            <Input id="inpJobTitle"
+                   value="{/employee/JobTitle}"
+                   placeholder="e.g. Software Engineer, HR Manager"
+                   valueState="{/states/JobTitle}"
+                   valueStateText="{/stateTexts/JobTitle}"
+                   liveChange=".validateEmployment"/>
+
+            <Label id="lblStartDate" text="Start Date" required="true"/>
+            <DatePicker id="inpStartDate"
+                        value="{/employee/StartDate}"
+                        valueState="{/states/StartDate}"
+                        valueStateText="{/stateTexts/StartDate}"
+                        placeholder="Select employment start date"
+                        change=".validateEmployment"
+                        valueFormat="yyyy-MM-dd"/>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 4: Compensation -->
+        <WizardStep id="StepCompensation" title="Compensation" icon="sap-icon://money-bills">
+          <VBox id="_IDGenVBox4" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <Label id="lblSalary" text="Annual Salary" required="true"/>
+            <Input id="inpSalary"
+                   type="Number"
+                   value="{/employee/Salary}"
+                   placeholder="Enter annual salary (e.g. 500000)"
+                   valueState="{/states/Salary}"
+                   valueStateText="{/stateTexts/Salary}"
+                   liveChange=".validateCompensation"/>
+
+            <Label id="lblCurrency" text="Currency" required="true"/>
+            <Select id="selCurrency" selectedKey="{/employee/Currency}" change=".onCurrencyChange">
+              <items>
+                <core:Item id="itemINR" key="INR" text="INR - Indian Rupee"/>
+                <core:Item id="itemUSD" key="USD" text="USD - US Dollar"/>
+                <core:Item id="itemEUR" key="EUR" text="EUR - Euro"/>
+              </items>
+            </Select>
+
+            <Label id="lblBonus" text="Bonus Eligible"/>
+            <Switch id="swBonus" state="{/employee/BonusEligible}" change=".validateCompensation"/>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 5: Review -->
+        <WizardStep id="StepReview" title="Review" icon="sap-icon://detail-view">
+          <VBox id="_IDGenVBox5" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <ObjectHeader id="reviewHeader" title="Review Employee Data"
+                          number="{/employee/EmpId}" numberUnit="EmpID"/>
+
+            <ObjectAttribute id="attrName"      title="Full Name"    text="{= ${/employee/FirstName} + ' ' + ${/employee/LastName} }"/>
+            <ObjectAttribute id="attrDob"       title="Date of Birth" text="{/employee/Dob}"/>
+            <ObjectAttribute id="attrGender"    title="Gender"       text="{/employee/GenderText}"/>
+            <ObjectAttribute id="attrEmail"     title="Email"        text="{/employee/Email}"/>
+            <ObjectAttribute id="attrPhone"     title="Phone"        text="{/employee/Phone}"/>
+            <ObjectAttribute id="attrAddress"   title="Address"      text="{/employee/Address}"/>
+            <ObjectAttribute id="attrDept"      title="Department"   text="{/employee/DepartmentText}"/>
+            <ObjectAttribute id="attrJobTitle"  title="Job Title"    text="{/employee/JobTitle}"/>
+            <ObjectAttribute id="attrStartDate" title="Start Date"   text="{/employee/StartDate}"/>
+            <ObjectAttribute id="attrSalary"    title="Salary"       text="{/employee/Salary}"/>
+            <ObjectAttribute id="attrCurrency"  title="Currency"     text="{/employee/CurrencyText}"/>
+            <ObjectAttribute id="attrBonus"     title="Bonus Eligible" text="{= ${/employee/BonusEligible} ? 'Yes' : 'No'}"/>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 6: Actions -->
+        <WizardStep id="StepActions" title="Submit" icon="sap-icon://accept">
+          <VBox id="_IDGenVBox6" class="sapUiMediumMargin sapUiMediumMarginBottom">
+
+            <MessageStrip id="msgStrip"
+                          text="Please review all entries above and submit to complete onboarding."
+                          type="Information"
+                          showIcon="true"
+                          class="sapUiSmallMarginBottom"/>
+
+            <HBox id="actionBtns" alignItems="Center">
+              <Button id="btnCancel"   text="Cancel"        type="Reject"      press=".handleWizardCancel"/>
+              <Button id="btnSubmit"   text="Submit"        type="Accept"      press=".handleWizardSubmit"   class="sapUiTinyMarginBegin"/>
+              <Button id="btnDownload" text="Download JSON" type="Emphasized"
+                      enabled="{/flags/submitted}"
+                      press=".downloadJson"
+                      class="sapUiTinyMarginBegin"/>
+            </HBox>
+
+          </VBox>
+        </WizardStep>
+
+      </Wizard>
+    </content>
+
+    <!-- Custom Navigation Footer -->
+    <footer>
+      <Bar id="navBar">
+        <contentLeft>
+          <Button id="PrevBtn" text="&#8592; Previous" visible="false" press=".onPrev"/>
+        </contentLeft>
+        <contentRight>
+          <Button id="NextBtn" text="Next &#8594;" type="Emphasized" press=".onNext"/>
+        </contentRight>
+      </Bar>
+    </footer>
+
+  </Page>
+</mvc:View>
